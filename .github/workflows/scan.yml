@@ -1,0 +1,41 @@
+name: scan
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"   # refresh every 12 hours
+  workflow_dispatch:           # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/scan.yml"
+      - "scripts/gen_scan.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # A tiny rover drives under the contribution grid and lidar-scans it.
+      - name: Render contribution scan
+        run: python3 scripts/gen_scan.py --user "$OWNER" --out dist
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push to the output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

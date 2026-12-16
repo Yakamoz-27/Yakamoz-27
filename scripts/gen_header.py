@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape
 
 # ══════════════════════════════════ CONFIG ══════════════════════════════════
 NAME = "YAKAMOZ"                                   # big title
-LABEL = "github / profile"                         # small label, top left
+LABEL = "in the age of AI, stay healthy ^^"        # small label, top left
 HANDLE = "yakamoz@linux"                           # terminal title bar
 CWD = "~/ros2_ws"
 STATUS = "SIMULATION"                              # terminal title bar, right

@@ -1,7 +1,8 @@
 <!--
   Profile README.
-  · 头图：assets/header.svg，由 scripts/gen_header.py 生成（改脚本顶部 CONFIG 后重新运行）
-  · 贪吃蛇：.github/workflows/snake.yml 每 12 小时生成一次，推到 output 分支
+  · Header: assets/header.svg, made by scripts/gen_header.py (edit CONFIG at the top, run it again)
+  · Contribution scan: .github/workflows/scan.yml runs scripts/gen_scan.py every 12 hours
+    and pushes scan-light.svg / scan-dark.svg to the output branch
 -->
 
 <p align="center">
@@ -9,15 +10,17 @@
 </p>
 
 <p align="center">
-  <b>机器人 · 仿真 · 传感器 · 具身智能 · Linux</b>
+  <b>Robotics · Simulation · Sensors · Embodied AI · Linux</b>
 </p>
 
-## 贡献图贪吃蛇
+## Contribution scan
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/snake-light.svg" />
-    <img alt="contribution snake" src="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/snake-light.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/scan-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/scan-light.svg" />
+    <img alt="A tiny rover lidar-scans my contribution graph" src="https://raw.githubusercontent.com/Yakamoz-27/Yakamoz-27/output/scan-light.svg" width="100%" />
   </picture>
 </p>
+
+<p align="center"><sub>a tiny rover goes brrr~ across my last 12 months</sub></p>
