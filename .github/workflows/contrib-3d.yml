@@ -1,4 +1,4 @@
-name: scan
+name: contrib-3d
 
 on:
   schedule:
@@ -7,14 +7,14 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/scan.yml"
-      - "scripts/gen_scan.py"
+      - ".github/workflows/contrib-3d.yml"
+      - "conf/profile-3d.json"
 
 permissions:
   contents: write
 
 concurrency:
-  group: scan
+  group: contrib-3d
   cancel-in-progress: true
 
 jobs:
@@ -24,18 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # A tiny rover drives under the contribution grid and lidar-scans it.
-      - name: Render contribution scan
-        run: python3 scripts/gen_scan.py --user "$OWNER" --out dist
+      # 3D contribution calendar: yoshi389111/github-profile-3d-contrib v0.9.3 (pinned by commit).
+      # Colours live in conf/profile-3d.json -> profile-3d-contrib/day.svg + night.svg
+      - name: Render 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39
         env:
-          OWNER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: conf/profile-3d.json
 
       - name: Push to the output branch
         uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: profile-3d-contrib
           jekyll: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
